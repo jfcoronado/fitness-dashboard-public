@@ -1,0 +1,23 @@
+# One service: FastAPI serves the React app at / and the API at /api, using the SQLite database
+# in ./db. The port is bound to 127.0.0.1 only: on the server it is reached through Cloudflare
+# Tunnel, never directly from the internet.
+services:
+  api:
+    build: .
+    image: fitness-dashboard
+    restart: unless-stopped
+    environment:
+      TIMEZONE: America/Mexico_City
+    volumes:
+      - ./.env:/app/.env:ro
+      - ./data:/app/data
+      - ./db:/app/db
+    # The image's default command: uvicorn trusting X-Forwarded-Proto from the tunnel, so
+    # cookies are marked Secure over HTTPS.
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

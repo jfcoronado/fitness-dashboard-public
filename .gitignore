@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+db/fitness.db
+data/raw/*
+data/processed/*
+data/imports/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/imports/.gitkeep

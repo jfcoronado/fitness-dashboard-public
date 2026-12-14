@@ -1,0 +1,14 @@
+# Twice a day, in the server's timezone (America/Mexico_City): the morning run brings in last
+# night's sleep and early rides; the evening run, the day's meals and workouts.
+[Unit]
+Description=Sync the fitness dashboard twice a day
+
+[Timer]
+OnCalendar=*-*-* 09:00
+OnCalendar=*-*-* 21:00
+RandomizedDelaySec=10min
+# Catch up after the server was off at the scheduled time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

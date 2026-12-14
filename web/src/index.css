@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens: one place for light and dark (follows the system setting, like iOS). */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-line: #e5e9f0;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-accent: #0d9488;
+  --color-accent-soft: #ccfbf1;
+  --color-on-accent: #ffffff;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-good: #047857;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b0f17;
+    --color-surface: #131a26;
+    --color-line: #222b3a;
+    --color-ink: #f3f4f6;
+    --color-muted: #9aa3b2;
+    --color-accent: #2dd4bf;
+    --color-accent-soft: #123b39;
+    --color-on-accent: #042f2e;
+    --color-danger: #fca5a5;
+    --color-danger-soft: #3b1515;
+    --color-good: #34d399;
+  }
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers line up in columns and do not jump when they change. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

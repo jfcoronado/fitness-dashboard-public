@@ -1,0 +1,61 @@
+{
+  "data": {
+    "metrics": [
+      {
+        "name": "weight_body_mass",
+        "units": "kg",
+        "data": [
+          {"date": "2026-12-04 00:00:00 -0600", "qty": 68.4, "source": "Cubitt Health"},
+          {"date": "2026-12-05 00:00:00 -0600", "qty": 68.1, "source": "Cubitt Health"}
+        ]
+      },
+      {
+        "name": "body_fat_percentage",
+        "units": "%",
+        "data": [
+          {"date": "2026-12-04 00:00:00 -0600", "qty": 18.6, "source": "Cubitt Health"},
+          {"date": "2026-12-05 00:00:00 -0600", "qty": 18.4, "source": "Cubitt Health"}
+        ]
+      },
+      {
+        "name": "body_mass_index",
+        "units": "count",
+        "data": [{"date": "2026-12-05 00:00:00 -0600", "qty": 25.6, "source": "Cubitt Health"}]
+      },
+      {
+        "name": "lean_body_mass",
+        "units": "kg",
+        "data": [{"date": "2026-12-05 00:00:00 -0600", "qty": 52.7, "source": "Cubitt Health"}]
+      },
+      {
+        "name": "basal_energy_burned",
+        "units": "kcal",
+        "data": [
+          {"date": "2026-12-04 00:00:00 -0600", "qty": 1802.5, "source": "Cubitt Health|Apple Watch"},
+          {"date": "2026-12-05 00:00:00 -0600", "qty": 1790, "source": "Cubitt Health|Apple Watch"}
+        ]
+      },
+      {
+        "name": "step_count",
+        "units": "count",
+        "data": [{"date": "2026-12-05 00:00:00 -0600", "qty": 9421, "source": "iPhone"}]
+      },
+      {
+        "name": "heart_rate",
+        "units": "count/min",
+        "data": [{"date": "2026-12-05 00:00:00 -0600", "Min": 52, "Avg": 71, "Max": 148, "source": "Apple Watch"}]
+      }
+    ],
+    "workouts": [
+      {
+        "id": "7B1D2F7A-1C55-4E1B-9C3E-6F1B2D3A4C5E",
+        "name": "Outdoor Cycle",
+        "start": "2026-12-05 07:00:00 -0600",
+        "end": "2026-12-05 08:30:00 -0600",
+        "duration": 5400,
+        "distance": {"qty": 42.1, "units": "km"},
+        "activeEnergyBurned": {"qty": 980, "units": "kcal"}
+      }
+    ]
+  }
+}

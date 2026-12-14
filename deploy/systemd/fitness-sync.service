@@ -1,0 +1,14 @@
+# Sync every user's connected services (Strava, FatSecret, Hevy, Ultrahuman) inside the api
+# container; each run shows up in the app's Settings. Installed by hand on the server:
+#   sudo cp deploy/systemd/fitness-sync.* /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now fitness-sync.timer
+[Unit]
+Description=Sync the fitness dashboard's connected services
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/fitness-dashboard
+ExecStart=/usr/bin/docker compose exec -T api python scripts/sync_all.py
+TimeoutStartSec=30min
